@@ -1,0 +1,25 @@
+name: Kaplan Strateji
+on:
+  pull_request:
+    paths: ['kaplan-strateji/**', '.github/workflows/kaplan-strateji.yml']
+  push:
+    branches: [main]
+    paths: ['kaplan-strateji/**', '.github/workflows/kaplan-strateji.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kaplan-strateji
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: kaplan-strateji/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
